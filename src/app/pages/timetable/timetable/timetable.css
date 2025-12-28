@@ -1,0 +1,213 @@
+.timetable-main-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+
+.scroll-arrow {
+    width: 100%;
+    height: 32px;
+    background: #fdfdfd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 30;
+    transition: background 0.2s;
+    border-left: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+}
+
+.scroll-arrow:hover {
+    background: #f0f0f0;
+}
+
+.scroll-arrow.top {
+    border-bottom: 1px solid #eee;
+}
+
+.scroll-arrow.bottom {
+    border-top: 1px solid #eee;
+}
+
+
+.arrow-icon {
+    border: solid #555;
+    border-width: 0 2px 2px 0;
+    display: inline-block;
+    padding: 4px;
+}
+
+.top .arrow-icon {
+    transform: rotate(-135deg);
+    margin-top: 4px;
+}
+
+.bottom .arrow-icon {
+    transform: rotate(45deg);
+    margin-bottom: 4px;
+}
+
+.outer-container {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 220px);
+    overflow: hidden;
+}
+
+
+.schedule-container {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    scroll-behavior: smooth;
+}
+
+
+.schedule-container::-webkit-scrollbar {
+    width: 5px;
+}
+
+.schedule-container::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 10px;
+}
+
+.schedule-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+.sticky-row {
+    position: sticky;
+    top: 0;
+    background-color: #f3f3f3;
+    z-index: 10;
+    border-bottom: 2px solid #ccc;
+    border-right: 1px solid #ddd;
+    height: 50px;
+    min-width: 200px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.sticky-col {
+    position: sticky;
+    left: 0;
+    background-color: #fff;
+    z-index: 5;
+    border-right: 2px solid #ccc;
+    border-bottom: 1px solid #eee;
+    width: 80px;
+    text-align: center;
+}
+
+.corner {
+    z-index: 20;
+}
+
+.grid-cell {
+    width: 200px;
+    height: 60px;
+    border-right: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.event {
+    position: absolute;
+    top: 0;
+    left: 2px;
+    right: 2px;
+    background: #b8b6b6;
+    color: black;
+    border-radius: 4px;
+    padding: 4px;
+    font-size: 14px;
+    z-index: 2;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+::ng-deep .mdc-tab.mdc-tab--active {
+    background-color: #e0e0e0 !important;
+}
+
+.tab-label {
+    text-align: center;
+    line-height: 1.2;
+}
+
+.date-sub {
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.event-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4px;
+}
+
+.time-nav-btn {
+    position: absolute;
+    left: 80px;
+    width: 40px;
+    height: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: 1px solid #ccc;
+    border-radius: 0 0 4px 4px;
+    cursor: pointer;
+    z-index: 50;
+}
+
+.time-nav-btn.up {
+    top: 0;
+    border-bottom: none;
+    border-radius: 0 0 4px 4px;
+}
+
+.time-nav-btn.down {
+    bottom: 0;
+    border-top: none;
+    border-radius: 4px 4px 0 0;
+}
+
+.arrow-up,
+.arrow-down {
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+}
+
+.arrow-up {
+    border-bottom: 8px solid #555;
+}
+
+.arrow-down {
+    border-top: 8px solid #555;
+}
+
+.down-arrow{
+    margin-bottom: 15px !important;
+}
+
+.up-arrow{
+    margin-top: 49px !important;
+}

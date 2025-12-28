@@ -1,0 +1,56 @@
+
+<mat-tab-group mat-stretch-tabs (selectedIndexChange)="selectedDate = formatDate(dates[$event])">
+  <mat-tab *ngFor="let d of dates">
+    <ng-template mat-tab-label>
+      <div class="tab-label">
+        <div>{{ d | date : 'EEEE' }}</div>
+        <div class="date-sub">Date: {{ d | date : 'yyyy-MM-dd' }}</div>
+      </div>
+    </ng-template>
+  </mat-tab>
+</mat-tab-group>
+
+<div class="outer-container">
+  <div class="time-nav-btn up up-arrow" (click)="scrollGrid('up')">
+    <div class="arrow-up"></div>
+  </div>
+
+  <div class="schedule-container" #scrollContainer>
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th class="sticky-col sticky-row corner"></th>
+          <th *ngFor="let v of venues" class="sticky-row venue-header">
+            {{ v.name }}
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let t of times; let first = first; let last = last">
+          <td class="sticky-col time-cell">
+            {{ t }}
+          </td>
+          <td *ngFor="let v of venues" class="grid-cell">
+            <div class="event-wrapper">
+              <div
+                class="event"
+                *ngFor="let e of getEventsForCell(t, v.id)"
+                [style.height.px]="getEventHeight(e)"
+              >
+                <div class="event-content">
+                  <div class="event-time">{{ e.startTime }} - {{ e.endTime }}</div>
+                  <div class="event-title">{{ e.title }}</div>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="time-nav-btn down down-arrow" (click)="scrollGrid('down')">
+    <div class="arrow-down"></div>
+  </div>
+</div>
